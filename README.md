@@ -1,105 +1,105 @@
 # CeylonLens – Sri Lanka Tourism Data Intelligence Platform
 
-**Turning public tourism data into meaningful insights.**
+**Transforming public tourism data into meaningful insights about Sri Lanka.**
 
-CeylonLens is a Python-based data intelligence platform designed to collect, process, analyse, and visualize public tourism statistics related to Sri Lanka.
+CeylonLens is a Python-based data intelligence platform designed to collect, process, store, and analyse publicly available tourism statistics related to Sri Lanka.
 
-The platform aims to transform raw tourism datasets into meaningful information by identifying historical trends, analysing tourist arrivals, comparing source countries, and presenting insights through an interactive dashboard.
+The platform aims to make tourism information easier to explore by bringing data from public sources into one place and presenting meaningful insights through an interactive dashboard.
 
-## 🎯 Project Objectives
+Users will be able to explore historical tourism trends, compare tourist arrivals across different years, identify major tourist source countries, and understand how Sri Lankan tourism has changed over time.
 
-- Collect tourism-related data from publicly available datasets and APIs.
-- Automate data cleaning, validation, and transformation.
-- Store structured tourism information in a relational database.
-- Analyse historical tourism trends and statistical patterns.
-- Provide REST APIs to access processed data and analytical results.
-- Present tourism insights through an interactive dashboard.
+## Project Objectives
 
-## ✨ Key Features
+- Automate the collection of publicly available Sri Lankan tourism statistics.
+- Clean, validate, and transform raw datasets into structured information.
+- Store processed tourism data in a relational database.
+- Analyse historical tourism trends and calculate meaningful statistics.
+- Provide REST APIs to access tourism data and analytical results.
+- Present insights through an interactive data visualization dashboard.
+
+## Key Features
 
 ### 1. Data Collection
-- Retrieve tourism statistics from public data sources.
+- Retrieve tourism statistics from publicly available APIs and datasets.
 - Support structured data formats such as CSV and JSON.
-- Organize collected datasets for further processing.
+- Organize and maintain collected raw datasets.
 
 ### 2. Data Processing
-- Handle missing and inconsistent values.
-- Remove duplicate records.
-- Standardize data formats and structures.
-- Prepare datasets for database storage and analysis.
+- Clean and transform collected datasets.
+- Handle missing and invalid values.
+- Identify and remove duplicate records.
+- Prepare consistent datasets for database storage and analysis.
 
 ### 3. Database Management
 - Store processed tourism statistics in a relational database.
-- Organize historical observations and related information.
+- Organize historical tourism records and relevant country information.
 - Support efficient data retrieval and querying.
 
 ### 4. Tourism Analytics
 - Analyse annual tourist arrivals in Sri Lanka.
-- Identify countries contributing the highest number of tourists.
 - Calculate year-over-year tourism growth.
-- Compare tourism statistics across different years and countries.
+- Identify countries contributing the most tourist arrivals.
+- Compare tourism statistics across selected years.
+- Explore historical tourism trends.
 
 ### 5. REST API
-- Provide endpoints for retrieving tourism statistics.
-- Expose analytical results to the frontend.
-- Support filtering and querying tourism information.
+- Provide endpoints to retrieve tourism statistics.
+- Support filtering and querying of historical records.
+- Expose analytical results to the frontend application.
 
 ### 6. Interactive Dashboard
-- Display tourism statistics using charts and visualizations.
-- Explore historical tourism trends.
-- Compare tourist arrivals across countries and years.
-- Present key tourism indicators in an organized interface.
+- Display tourism statistics using charts and tables.
+- Visualize historical tourism trends.
+- Compare tourist arrivals across different years.
+- Explore tourist arrivals by source country.
 
-## 🏗️ System Architecture
+## System Architecture
 
-CeylonLens follows a modular architecture where each component has a clearly defined responsibility.
+CeylonLens follows a modular architecture that separates data collection, processing, storage, analytics, and presentation.
 
 ```text
-                 Public Data Sources
-                         |
-                         v
-                 Data Collection
-                    (Python)
-                         |
-                         v
-                 Data Processing
-                    (Pandas)
-                         |
-                         v
-                    Database
-                   (PostgreSQL)
-                         |
-                         v
-                  Analytics Layer
-                    (Python)
-                         |
-                         v
-                    REST API
-                    (FastAPI)
-                         |
-                         v
-                 Interactive Dashboard
-                      (React)
+          Public Data Sources
+                  |
+                  v
+          Data Collection
+             (Python)
+                  |
+                  v
+          Data Processing
+             (Pandas)
+                  |
+                  v
+             Database
+            (PostgreSQL)
+                  |
+                  v
+             Analytics
+                  |
+                  v
+             FastAPI
+                  |
+                  v
+         Interactive Dashboard
+               (React)
 ```
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Category | Technologies |
 |---|---|
 | Programming Language | Python |
 | Backend Framework | FastAPI |
 | Data Processing | Pandas |
-| Database | PostgreSQL |
-| Database Integration | SQLAlchemy |
-| Data Retrieval | REST APIs, urllib / Requests |
+| Data Collection | Requests, urllib, Beautiful Soup |
 | Data Formats | CSV, JSON, XML |
-| Web Scraping | Beautiful Soup |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
 | Frontend | React, JavaScript |
 | Data Visualization | Plotly |
 | Testing | Pytest |
 | Version Control | Git, GitHub |
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 ceylonlens/
@@ -131,41 +131,37 @@ ceylonlens/
 │   └── processed/
 │
 ├── tests/
-│
 ├── docs/
-│   └── architecture.md
-│
 ├── .gitignore
 ├── README.md
 └── LICENSE
 ```
 
-## 📊 Example Use Cases
+## Data Sources
 
-CeylonLens is designed to help users explore questions such as:
+The project is intended to use publicly available datasets and information from reliable sources, including:
 
-- How has tourism in Sri Lanka changed over the past decade?
-- Which countries contribute the most international tourists?
-- How do tourist arrivals compare between different years?
-- What are the historical patterns in tourism growth?
-- Which periods experienced significant increases or decreases in tourist arrivals?
+- [Sri Lanka Tourism Development Authority](https://www.sltda.gov.lk/) – Tourism statistics and industry information.
+- [World Bank Open Data](https://data.worldbank.org/country/sri-lanka) – Economic and development indicators.
+- [Our World in Data](https://ourworldindata.org/) – Public datasets and historical indicators.
 
-## 📚 Data Sources
+*Data availability, access methods, and permitted usage will be verified for each source before integration.*
 
-The platform is intended to use publicly available and appropriately licensed data sources, including:
+## Example Use Cases
 
-- [Sri Lanka Tourism Development Authority](https://www.sltda.gov.lk/)
-- [World Bank Open Data](https://data.worldbank.org/)
-- [Our World in Data](https://ourworldindata.org/)
-- [Kaggle Datasets](https://www.kaggle.com/datasets)
+CeylonLens aims to help users answer questions such as:
 
-Data availability, licensing, and source attribution will be considered when integrating datasets.
+- How has the number of tourist arrivals in Sri Lanka changed over the years?
+- Which countries contribute the most tourists to Sri Lanka?
+- Which years experienced the highest and lowest tourist arrivals?
+- How does tourism growth compare between different periods?
+- What historical trends can be identified from tourism statistics?
 
-## 🚀 Getting Started
+## Installation and Setup
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.10 or later
 - Node.js and npm
 - PostgreSQL
 - Git
@@ -177,14 +173,26 @@ git clone https://github.com/YOUR_USERNAME/ceylonlens.git
 cd ceylonlens
 ```
 
-### 2. Set Up the Backend
+### 2. Backend Setup
 
 ```bash
 cd backend
 python -m venv venv
 ```
 
-Activate the virtual environment, then install the dependencies:
+Activate the virtual environment:
+
+**Linux:**
+```bash
+source venv/bin/activate
+```
+
+**Windows PowerShell:**
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -194,9 +202,9 @@ pip install -r requirements.txt
 
 Create a `.env` file using `.env.example` as a reference.
 
-Configure the required database connection settings.
+Configure the required database connection and application settings.
 
-### 4. Start the Backend
+### 4. Run the Backend
 
 ```bash
 uvicorn app.main:app --reload
@@ -204,15 +212,13 @@ uvicorn app.main:app --reload
 
 The API will be available at:
 
-`http://localhost:8000`
+`http://127.0.0.1:8000`
 
-API documentation:
+FastAPI interactive documentation:
 
-`http://localhost:8000/docs`
+`http://127.0.0.1:8000/docs`
 
-### 5. Start the Frontend
-
-Open another terminal:
+### 5. Frontend Setup
 
 ```bash
 cd frontend
@@ -220,48 +226,41 @@ npm install
 npm run dev
 ```
 
-The frontend development server will display its local URL in the terminal.
+Follow the development server URL displayed in the terminal.
 
-## 🧪 Testing
+## Testing
 
-Automated tests will be implemented using Pytest to validate:
+The project uses Pytest for backend testing.
 
-- Data collection functionality.
-- Data cleaning and transformation.
-- Database operations.
-- Analytical calculations.
-- API endpoint behaviour.
-
-Run backend tests using:
+Run the test suite from the backend directory:
 
 ```bash
 pytest
 ```
 
-## 🔮 Future Improvements
+## Development Roadmap
 
-Potential future enhancements include:
+- [ ] Set up the backend project structure.
+- [ ] Identify and integrate tourism data sources.
+- [ ] Implement data collection modules.
+- [ ] Develop data cleaning and processing functionality.
+- [ ] Design and implement the database schema.
+- [ ] Implement tourism analytics.
+- [ ] Develop REST API endpoints.
+- [ ] Build the interactive dashboard.
+- [ ] Implement automated testing.
+- [ ] Complete project documentation.
 
-- Integration with additional public datasets.
-- Automated scheduled data collection.
-- Advanced statistical analysis.
-- Cross-dataset comparisons with economic indicators.
-- Exporting analytical reports.
-- Cloud deployment and automated CI/CD pipelines.
-
-## 📌 Project Status
+## Project Status
 
 **Currently under development.**
 
-The initial development focuses on building a functional tourism data intelligence platform, starting with data collection, processing, database integration, analytics, and dashboard development.
+CeylonLens is being developed as a personal portfolio project to explore Python-based data collection, processing, database management, API development, and data analytics.
 
-## 👨‍💻 Author
+## License
 
-**Aseniya Thejan**
-
-Computer Science Undergraduate  
-University of Colombo School of Computing
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ---
 
-* CeylonLens – Explore data. Discover insights. Understand Sri Lanka.*
+**CeylonLens – Making Sri Lankan tourism data easier to understand.**

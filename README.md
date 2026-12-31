@@ -265,10 +265,8 @@ pytest
 
 CeylonLens is being developed as a personal portfolio project to explore Python-based data collection, processing, database management, API development, and data analytics.
 
-## 📄 License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
 ---
 
 **🇱🇰 CeylonLens – Making Sri Lankan tourism data easier to understand.**
+
+

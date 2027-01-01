@@ -1,3 +1,4 @@
+
 # CeylonLens – Sri Lanka Tourism Data Intelligence Platform
 
 CeylonLens is a Python-based data intelligence platform designed to collect, process, store, analyse and visualize publicly available tourism statistics related to Sri Lanka.
@@ -271,3 +272,26 @@ Refer to:
 - `README.md` – Project overview, architecture and development roadmap.
 
 ---
+
+## 🚀 Future Enhancements
+
+Potential improvements after the initial MVP:
+
+- Integration with additional official tourism data sources.
+- Automated scheduled data collection.
+- Historical tourism comparisons across multiple countries.
+- Advanced tourism analytics.
+- Cloud deployment.
+- Machine learning-based tourism forecasting.
+
+---
+
+## 👨‍💻 Project Status
+
+CeylonLens is currently under development.
+
+The initial development phase focuses on establishing a reliable automated data collection and processing pipeline using official Sri Lankan tourism statistics.
+
+---
+
+**CeylonLens – Turning Sri Lankan Tourism Data into Intelligence.**

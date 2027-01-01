@@ -188,3 +188,51 @@ Minimum validation checks:
    comparable source figure exists.
 If a check fails, mark the dataset as not ready for database loading. Do
 not silently modify figures to force totals to match.
+
+
+
+
+
+
+
+Step 10 -- Export processed data
+Save standardised data under:
+data/processed/
+A possible output filename is:
+tourist_arrivals_2025_processed.csv
+The processed output should be reproducible from the retained raw
+workbook and the version of the processing code.
+6. Database loading workflow
+After processing and validation have passed:
+1. Insert or update country reference records.
+2. Insert monthly arrival records.
+3. Enforce a uniqueness rule on (country_id, year, month).
+4. Use a transaction so a failed import does not leave a partially
+   imported dataset.
+5. Record import metadata, including source filename, source URL,
+   retrieval time and checksum, where practical.
+6. Report inserted, updated, skipped and rejected record counts.
+Repeated ingestion of the same source should be safe and should not
+create duplicate records.
+
+SQLite is the initial database choice for the MVP. SQLAlchemy can
+provide a consistent database access layer.
+7. Error handling and resilience
+The collector and processor should handle:
+- SLTDA website unavailable.
+- Connection timeout.
+- HTTP error response.
+- Missing or changed download link.
+- Unexpected redirect or unapproved host.
+- HTML error page returned instead of an Excel file.
+- Corrupt or unreadable workbook.
+- Missing worksheet or required columns.
+- Changed header layout.
+- Invalid or missing arrival values.
+- Duplicate records.
+- Total reconciliation failure.
+Errors should identify the failing stage and the relevant source file or
+URL without exposing secrets.
+
+A failed download or validation must not replace a previously accepted
+raw file or cause unvalidated records to enter the database.

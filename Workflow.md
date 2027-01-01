@@ -236,3 +236,71 @@ URL without exposing secrets.
 
 A failed download or validation must not replace a previously accepted
 raw file or cause unvalidated records to enter the database.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+8. Repeatability and update strategy
+For the MVP, collection will be started manually from a Python command.
+Scheduling is a later enhancement.
+
+On each run, the collector should:
+1. Discover currently available source workbooks.
+2. Compare candidate reporting periods with files already collected.
+3. Skip unchanged files where this can be determined reliably.
+4. Download new or changed files.
+5. validate each download.
+6. Preserve raw versions and metadata.
+7. Pass accepted files to processing as a separate step.
+Use a checksum to detect identical file contents. HTTP metadata such as
+ETag or Last-Modified may be used when the source provides it, but
+should not be assumed to exist.
+9. Planned module responsibilities
+  Module                              Responsibility
+  collectors/tourism_collector.py   Discover links and download source
+workbooks
+
+  processors/tourism_processor.py   Read, clean, standardise and
+validate workbook data
+
+  database/connection.py            Configure database connection and
+sessions
+
+  database/models.py                Define relational database tables
+
+  analytics/tourism_analysis.py     Calculate tourism indicators
+
+  api/routes/tourism.py             Expose tourism data endpoints
+api/routes/analytics.py           Expose analytics endpoints
+Keep responsibilities separate. The collector should not clean data or
+write directly to database tables.
+10. Testing strategy
+Tests should not depend on the live SLTDA website.
+
+Use mocked HTTP responses and small fixture workbooks to test:
+- Link discovery from representative HTML.
+- Relative and absolute URL resolution.
+- Rejection of unapproved hosts and non-Excel links.
+- HTTP errors and timeouts.
+- Invalid content returned with an .xlsx URL.
+- Successful workbook download.
+- Existing-file and checksum behaviour.
+- Workbook layout variations.
+- Repeated header removal.
+- Missing values and invalid numbers.
+- Duplicate country-month records.
+- Monthly-to-total reconciliation.
+- Idempotent database ingestion.
+A separate manual smoke test can check the live source when needed.

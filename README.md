@@ -188,3 +188,86 @@ CeylonLens/
 ```
 
 ---
+
+## 🌐 Primary Data Source
+
+**Sri Lanka Tourism Development Authority (SLTDA)**
+
+Official Website:
+
+https://www.sltda.gov.lk/
+
+Tourist Arrivals from All Countries:
+
+https://www.sltda.gov.lk/en/tourist-arrivals-from-all-countries
+
+SLTDA is the primary data source for CeylonLens.
+
+The initial implementation focuses on country-wise monthly tourist arrivals and historical annual statistics.
+
+---
+
+## ⚙️ Development Setup
+
+### Prerequisites
+
+- Python 3.11+
+- Git
+- Node.js and npm (for frontend development)
+
+### Backend Environment Setup
+
+Clone the repository:
+
+```bash
+git clone <repository-url>
+cd CeylonLens
+```
+
+Create a Python virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install initial dependencies:
+
+```bash
+pip install pandas openpyxl requests beautifulsoup4
+```
+
+Additional dependencies will be introduced when their corresponding components are implemented.
+
+---
+
+## 🧪 Testing
+
+Pytest will be used for automated testing.
+
+Testing will cover:
+
+- Data collection and download functionality.
+- Excel workbook validation.
+- Data cleaning and processing.
+- Database operations.
+- Analytical calculations.
+- REST API endpoints.
+
+---
+
+## 📚 Documentation
+
+Project documentation is maintained in the `docs/` directory.
+
+Refer to:
+
+- `docs/workflow.md` – Data collection and processing workflow.
+- `README.md` – Project overview, architecture and development roadmap.
+
+---

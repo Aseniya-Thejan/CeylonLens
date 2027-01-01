@@ -62,7 +62,6 @@ SLTDA statistics page
         |
         v
 11. Calculate analytics and serve API responses
-
 4. Collection workflow
 Step 1 -- Discover source links
 The collector requests the official SLTDA statistics page using the
@@ -124,7 +123,6 @@ rename a partial-year workbook as a full-year workbook.
 Do not silently overwrite a previously collected source file. If a
 publisher replaces a workbook, preserve the earlier copy or record the
 change explicitly.
-
 5. Processing workflow
 Step 6 -- Inspect the workbook
 Use Pandas and openpyxl to inspect:
@@ -188,13 +186,6 @@ Minimum validation checks:
    comparable source figure exists.
 If a check fails, mark the dataset as not ready for database loading. Do
 not silently modify figures to force totals to match.
-
-
-
-
-
-
-
 Step 10 -- Export processed data
 Save standardised data under:
 data/processed/
@@ -236,22 +227,6 @@ URL without exposing secrets.
 
 A failed download or validation must not replace a previously accepted
 raw file or cause unvalidated records to enter the database.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 8. Repeatability and update strategy
 For the MVP, collection will be started manually from a Python command.
 Scheduling is a later enhancement.
@@ -304,3 +279,45 @@ Use mocked HTTP responses and small fixture workbooks to test:
 - Monthly-to-total reconciliation.
 - Idempotent database ingestion.
 A separate manual smoke test can check the live source when needed.
+11. Development sequence
+  Stage                   Work                    Completion evidence
+  1                       Inspect SLTDA page and  Verified page structure
+workbook links          and sample links
+
+  2                       Implement source        Tests pass with saved
+discovery               HTML fixture
+
+  3                       Implement file          Valid workbook
+downloader              downloaded and verified
+
+  4                       Inspect workbook        Documented sheets,
+variations              headers and layouts
+
+  5                       Implement Pandas        Standardised output
+processor               produced
+
+  6                       Implement data          Validation report and
+validation              tests pass
+
+  7                       Implement database      Records stored without
+loading                 duplicates
+
+  8                       Implement analytics     Results verified
+against test data
+
+  9                       Implement FastAPI       API tests pass
+10                      Implement React         Dashboard uses backend
+dashboard               API
+12. Current status
+- [x] Primary source selected: SLTDA.
+- [x] 2025 full-year workbook obtained for exploration.
+- [x] 2026 January--November workbook obtained for exploration.
+- [ ] Inspect current SLTDA page HTML and verify how workbook links
+  are published.
+- [ ] Implement automated link discovery.
+- [ ] Implement safe Excel download.
+- [ ] Test collector against representative source responses.
+- [ ] Finalise workbook parsing rules.
+- [ ] Implement processing, validation and database loading.
+Update this checklist only when the corresponding work has actually been
+completed and tested.

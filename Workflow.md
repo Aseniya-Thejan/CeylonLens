@@ -124,3 +124,67 @@ rename a partial-year workbook as a full-year workbook.
 Do not silently overwrite a previously collected source file. If a
 publisher replaces a workbook, preserve the earlier copy or record the
 change explicitly.
+
+5. Processing workflow
+Step 6 -- Inspect the workbook
+Use Pandas and openpyxl to inspect:
+- Worksheet names.
+- Worksheet dimensions.
+- Header rows.
+- Column labels.
+- Repeated header rows.
+- Empty or merged cells.
+- Country rows and summary rows.
+- Month columns.
+- Total columns.
+- Numeric and text data types.
+Workbook layouts may vary across years. The processor should detect and
+handle known variations explicitly rather than assuming every file has
+identical columns.
+Step 7 -- Standardise the structure
+The target processed structure is long format:
+year   month country                 arrivals
+
+2025       1 India              example value
+2025       2 India              example value
+2025       1 United Kingdom     example value
+The values above are illustrative placeholders, not published
+statistics.
+
+Recommended field meanings:
+- year: reporting year from verified source metadata.
+- month: month number, 1--12.
+- country: source country/territory label, standardised carefully.
+- arrivals: non-negative integer count, when the source value is
+  valid.
+Preserve the original source label if a country-name mapping is applied.
+Do not merge country or territory names without a documented rule.
+Step 8 -- Clean records
+The processor should:
+- Remove repeated header rows from the data region.
+- Remove genuinely empty rows.
+- Trim leading and trailing whitespace from labels.
+- Standardise month labels.
+- Convert numeric arrival values safely.
+- Identify missing or invalid arrival values.
+- Detect duplicate country-month-year records.
+- Exclude ranking and grand-total rows from country-level records.
+- Preserve missing values as missing, not as zero.
+Do not silently discard records that fail validation. Produce a useful
+warning or validation report.
+Step 9 -- Validate records
+Minimum validation checks:
+1. Required columns are present.
+2. Year and month values are valid.
+3. Country labels are not empty.
+4. Arrival values are valid non-negative counts.
+5. There is at most one record per country, year and month, unless the
+   source explicitly defines another grain.
+6. Country monthly values reconcile with the source country total where
+   available.
+7. Sum of country totals is compared with the published grand total
+   where available.
+8. Monthly totals are compared with official monthly totals when a
+   comparable source figure exists.
+If a check fails, mark the dataset as not ready for database loading. Do
+not silently modify figures to force totals to match.

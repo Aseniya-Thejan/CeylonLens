@@ -116,3 +116,75 @@ Build a React-based dashboard with:
 - Interactive filters.
 
 ---
+
+## 🗺️ Development Roadmap
+
+- [ ] Set up the backend project structure.
+- [ ] Identify and integrate tourism data sources.
+- [ ] Implement data collection modules.
+- [ ] Develop data cleaning and processing functionality.
+- [ ] Design and implement the database schema.
+- [ ] Implement tourism analytics.
+- [ ] Develop REST API endpoints.
+- [ ] Build the interactive dashboard.
+- [ ] Implement automated testing.
+- [ ] Complete project documentation.
+
+---
+
+## 📁 Project Structure
+
+```text
+CeylonLens/
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── routes/
+│   │   │       ├── tourism.py
+│   │   │       └── analytics.py
+│   │   │
+│   │   ├── collectors/
+│   │   │   └── tourism_collector.py
+│   │   │
+│   │   ├── processors/
+│   │   │   └── tourism_processor.py
+│   │   │
+│   │   ├── analytics/
+│   │   │   └── tourism_analysis.py
+│   │   │
+│   │   ├── database/
+│   │   │   ├── connection.py
+│   │   │   └── models.py
+│   │   │
+│   │   ├── main.py
+│   │   └── config.py
+│   │
+│   └── requirements.txt
+│
+├── frontend/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       │   └── Dashboard.jsx
+│       ├── services/
+│       │   └── api.js
+│       └── App.jsx
+│
+├── data/
+│   ├── raw/
+│   │   └── sltda/
+│   └── processed/
+│
+├── notebooks/
+├── scripts/
+├── tests/
+├── docs/
+│   └── workflow.md
+│
+├── .gitignore
+├── README.md
+└── LICENSE
+```
+
+---

@@ -62,3 +62,65 @@ SLTDA statistics page
         |
         v
 11. Calculate analytics and serve API responses
+
+4. Collection workflow
+Step 1 -- Discover source links
+The collector requests the official SLTDA statistics page using the
+Python requests library.
+
+If the workbook links are available in the HTML response, BeautifulSoup
+can parse the page and extract candidate .xlsx links.
+
+Each candidate should be represented with enough metadata to identify
+it:
+- Display text or link label.
+- Resolved download URL.
+- Reporting year, if reliably identifiable.
+- Reporting period, if reliably identifiable.
+- Source page URL.
+Do not infer a reporting year solely from an ambiguous filename. If a
+link cannot be classified confidently, report it for review rather than
+downloading it as a known period.
+Step 2 -- Select a workbook
+For the MVP, the collector should support selecting a reporting year or
+a specific discovered workbook.
+
+The collector should distinguish:
+- Complete annual workbooks.
+- Partial-year workbooks, such as January--November.
+- Monthly reports, if they are separate from the country-wise
+  workbook.
+A partial-year workbook must never be represented as a complete annual
+dataset.
+Step 3 -- Download the workbook
+Use requests with:
+- A finite connection/read timeout.
+- HTTP status validation (raise_for_status()).
+- Streaming for file downloads where appropriate.
+- A clear and identifiable user-agent.
+- Sensible error messages.
+Only download from verified official SLTDA hosts or explicitly approved
+download hosts. Do not blindly follow arbitrary URLs discovered in page
+content.
+Step 4 -- Validate the download
+Before saving the workbook as accepted raw data:
+- Check that the response is successful.
+- Check that the response is not an HTML error page.
+- Check that the content is plausibly an Excel workbook.
+- Open it with openpyxl or Pandas as a further validity check.
+- Calculate a SHA-256 checksum.
+- Record the original URL and retrieval timestamp.
+A file extension alone is not proof that the content is a valid
+workbook.
+Step 5 -- Save raw data
+Store original, unmodified workbooks under:
+data/raw/sltda/
+Use stable, descriptive filenames, for example:
+tourist_arrivals_2025.xlsx
+tourist_arrivals_2026_jan_nov.xlsx
+The naming convention must reflect the actual reporting period. Do not
+rename a partial-year workbook as a full-year workbook.
+
+Do not silently overwrite a previously collected source file. If a
+publisher replaces a workbook, preserve the earlier copy or record the
+change explicitly.
